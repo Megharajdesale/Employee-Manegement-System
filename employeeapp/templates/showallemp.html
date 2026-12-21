@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show All Employees</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+        }
+        form {
+            margin: 30px 0 20px;
+        }
+        input {
+            width: 250px;
+            padding: 8px;
+            border: 1px solid #999;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2c3e50;
+            color: white;
+            cursor: pointer;
+        }
+        table {
+            width: 80%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #d6eaf8;
+        }
+    </style>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <input type="search" placeholder="Enter an Employee ID" name="emp_id">
+        <button type="submit" formnovalidate formaction="{% url 'SearchPage' %}">Search</button>
+        <button type="submit" formnovalidate formaction="{% url 'GetShowAllEmp' %}">Sho All</button>
+
+        <button type="submit" formnovalidate formaction="{% url 'GetEmpInfo' %}">Add Employee</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Employee Email</th>
+            <th>Employee Salary</th>
+            <th>City</th>
+            <th>Create data</th>
+            <th>Update Date</th>
+            <th>Action</th>
+            <th>Action</th>
+        </tr>
+        {% for udb in empdb %}
+        <tr>
+            <td>{{ udb.emp_id }}</td>
+            <td>{{ udb.emp_name }}</td>
+            <td>{{ udb.emp_email }}</td>
+            <td>{{ udb.emp_salary }}</td>
+            <td>{{ udb.city }}</td>
+            <td>{{udb.createdate}}</td>
+            <td>{{udb.update_at}}</td>
+            <td><a href="{% url 'GatUpdate' %}">Update</a></td>
+            <td> <a href="{% url 'deletepage' udb.emp_id %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

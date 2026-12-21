@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h3 {
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        form {
+            background-color: #ffffff;
+            color: #4a3f75;
+            font-weight: 600;
+            width: 90%;
+            max-width: 360px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #e0dcf5;
+            border-radius: 8px;
+            background-color: #f8f7ff;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #764ba2;
+            background-color: #ffffff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.03); }
+    </style>
+</head>
+
+<body>
+    <h3>{{msg}}</h3>
+
+    <form action="{% url 'EmpInfo' %}" method="post">
+        {% csrf_token %}
+
+        emp_id : <input type="number" name="emp_id" placeholder="Enter emp_id" required><br><br>
+        emp_name : <input type="text" name="emp_name" placeholder="Enter emp_name" required><br><br>
+        emp_email : <input type="email" name="emp_email" placeholder="Enter emp_email" required><br><br>
+        emp_salary : <input type="number" name="emp_salary" placeholder="Enter emp_salary" required><br><br>
+        city : <input type="text" name="city" placeholder="Enter emp_city" required><br><br>
+
+        <button type="submit">Submit</button><br><br>
+        <button type="submit" formnovalidate formaction="{% url 'GetShowAllEmp' %}">ShowAllEmp</button>
+    </form>
+</body>
+
+</html>
